@@ -9,6 +9,19 @@ namespace AmongUsRevamped;
 [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.CoStartGame))]
 internal class CoStartGamePatch
 {
+    public static Dictionary<PlayerControl, RoleTypes> AssignedRole = new();
+    public static int shapeshifter;
+    public static int phantom;
+    public static int viper;
+    public static int impostor;
+
+    public static int scientist;
+    public static int engineer;
+    public static int noisemaker;
+    public static int tracker;
+    public static int detective;
+    public static int judge;
+
     public static void Postfix(AmongUsClient __instance)
     {
         if (!AmongUsClient.Instance.AmHost) return;
@@ -26,6 +39,87 @@ internal class CoStartGamePatch
         NormalGameEndChecker.imps.Clear();
         NormalGameEndChecker.LastWinReason = "";
 
+        // Hereonwards is custom role assigning.
+        if (!Main.GM.Value || Utils.isHideNSeek) return;
+
+        impostor = Main.NormalOptions.NumImpostors;
+
+        var impostorLimits = new SortedDictionary<int, int>
+        {
+            { 5, 1 },
+            { 8, 2 },
+            { int.MaxValue, 3 }
+        };
+
+        foreach (var limit in impostorLimits)
+        {
+            if (PlayerControl.AllPlayerControls.Count <= limit.Key)
+            {
+                impostor = Math.Min(impostor, limit.Value);
+                break;
+            }
+        }
+        var options = GameOptionsManager.Instance.CurrentGameOptions.RoleOptions;
+
+        shapeshifter = options.GetNumPerGame(RoleTypes.Shapeshifter);
+        phantom = options.GetNumPerGame(RoleTypes.Phantom);
+        viper = options.GetNumPerGame(RoleTypes.Viper);
+
+        scientist = options.GetNumPerGame(RoleTypes.Scientist);
+        engineer = options.GetNumPerGame(RoleTypes.Engineer);
+        noisemaker = options.GetNumPerGame(RoleTypes.Noisemaker);
+        tracker = options.GetNumPerGame(RoleTypes.Tracker);
+        detective = options.GetNumPerGame(RoleTypes.Detective);
+        judge = options.GetNumPerGame(RoleTypes.Judge);
+
+        var players = new System.Collections.Generic.List<PlayerControl>();
+
+        foreach (var p in PlayerControl.AllPlayerControls)
+        {
+            if (p != null && p.Data != null && p != PlayerControl.LocalPlayer) players.Add(p);
+        }
+
+        AssignedRole.Clear();
+
+        for (int i = players.Count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            var temp = players[i];
+            players[i] = players[j];
+            players[j] = temp;
+        }
+
+        int assignedImpostors = 0;
+
+        assignedImpostors += AssignRole(players, RoleTypes.Shapeshifter, Math.Min(shapeshifter, impostor));
+        assignedImpostors += AssignRole(players, RoleTypes.Phantom, Math.Min(phantom, Math.Max(0, impostor - assignedImpostors)));
+        assignedImpostors += AssignRole(players, RoleTypes.Viper, Math.Min(viper, Math.Max(0, impostor - assignedImpostors)));
+
+        int remainingImpostors = Math.Max(0, impostor - assignedImpostors);
+
+        AssignRole(players, RoleTypes.Impostor, remainingImpostors);
+        AssignRole(players, RoleTypes.Engineer, engineer);
+        AssignRole(players, RoleTypes.Scientist, scientist);
+        AssignRole(players, RoleTypes.Noisemaker, noisemaker);
+        AssignRole(players, RoleTypes.Tracker, tracker);
+        AssignRole(players, RoleTypes.Detective, detective);
+        AssignRole(players, RoleTypes.Judge, judge);
+        AssignRole(players, RoleTypes.Crewmate, players.Count);
+        AssignedRole[PlayerControl.LocalPlayer] = RoleTypes.Crewmate;
+    }
+
+    private static int AssignRole(System.Collections.Generic.List<PlayerControl> players, RoleTypes role, int amount)
+    {
+        int assigned = 0;
+
+        while (assigned < amount && players.Count > 0)
+        {
+            var player = players[0];
+            players.RemoveAt(0);
+            AssignedRole[player] = role;
+            assigned++;
+        }
+        return assigned;
     }
 }
 
@@ -44,7 +138,12 @@ class PlayerControlSetRolePatch
 
         if (!ProcessedPlayers.Add(__instance.PlayerId)) return true;
 
-        // canOverrideRole = false;
+        RoleTypes assignedRole;
+
+        if (CoStartGamePatch.AssignedRole.TryGetValue(__instance, out assignedRole))
+        {
+            roleType = assignedRole;
+        }
 
         if (Utils.isHideNSeek && Seekers.Count() == 0 && Options.NumSeekers.GetInt() > 0)
         {

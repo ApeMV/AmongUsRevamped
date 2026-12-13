@@ -10,7 +10,7 @@
   "disableCommandHelper": "Disable Command Helper",
   "disableCompatibilityWarning": "Disable Compatibility Warning",
 
-  "gameMasterWarning":"You will now spectate games until Game Master is turned off. WARNING: Role assigning might be inaccurate if this setting is enabled.",
+  "gameMasterWarning":"You will now spectate games until Game Master is turned off. Roles will be manually assigned to keep a stable Impostor count!",
 
   "cancelStartCountdown": "Start countdown canceled",
   
@@ -305,7 +305,8 @@
   "removeAdminDesc": "Remove Admin from user.",
   "lastgameDesc": "Send last game info.",
   "templateDesc": "Send a specified template from AUR-DATA/templates.txt.",
-  "seekerDesc": "Adds player as Seeker in HnS.",
+  "seekerDesc": "Adds player as Seeker in HnS by name.",
+  "colorSeekerDesc": "Adds player as Seeker in HnS by color.",
   "seekersDesc": "Shows all manually selected Seekers.",
   "clearSeekerDesc": "Clears the manual Seeker list.",
   "mapVoteDesc": "Starts a vote between selected maps.",
@@ -319,7 +320,7 @@
   "banWordBan": "{0} was banned because they sent a word in DeniedWords.txt {1} time(s)",
   "startWordBan": "{0} was banned because they sent a word in StartWords.txt {1} time(s)",
 
-  "pluginWarning": "<color=red><size=5><b>WARNING:</color></b></size>\n<size=3><b>You have 2 or more detected Plugins.</size></b>\nAmong Us Revamped is not compatible with most mods.\nIf you find bugs, they are most likely due to incompatibility.",
+  "pluginWarning": "<color=red><size=5><b>WARNING:</color></b></size>\n<size=3><b>You have 2 or more detected Plugins.</size></b>\nAmong Us Revamped is not compatible with most mods.\nIssues may occur due to incompatibility.",
 
   "systemSettings": "System Settings",
   "moderationSettings": "Moderation Settings",

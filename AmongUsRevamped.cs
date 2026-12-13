@@ -46,7 +46,7 @@ public partial class Main : BasePlugin
 
     public static bool HasArgumentException;
     public static string CredentialsText;
-    public const string ModVersion = "v2.3.0";
+    public const string ModVersion = "v2.4.0";
 
     public static float GameTimer;
     public static float AfkTimer;

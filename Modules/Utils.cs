@@ -1,4 +1,5 @@
 using System.Data;
+using AmongUs.Data;
 using AmongUs.GameOptions;
 using Hazel;
 using UnityEngine;
@@ -369,8 +370,11 @@ public static class Utils
             Logger.SendInGame($"Your command was canceled due to not having the required info");
             return;
         }
-
-        PlayerControl.LocalPlayer.RpcSendChat($"{NormalGameEndChecker.LastWinReason}");
+        
+        if (DataManager.Settings.Multiplayer.ChatMode != QuickChatModes.QuickChatOnly)
+        {
+            PlayerControl.LocalPlayer.RpcSendChat($"{NormalGameEndChecker.LastWinReason}");
+        }
     }
 
     public static bool TryGetColorId(string input, out byte colorId)
@@ -388,7 +392,7 @@ public static class Utils
 
     public static void ChatCommand(ChatController __instance, string msg, string msg2, bool multi)
     {
-        if (OnGameJoinedPatch.WaitingForChat) return;
+        if (OnGameJoinedPatch.WaitingForChat || DataManager.Settings.Multiplayer.ChatMode == QuickChatModes.QuickChatOnly) return;
 
         OnGameJoinedPatch.WaitingForChat = true;
 
@@ -420,7 +424,7 @@ public static class Utils
 
     public static void ModeratorChatCommand(string msg, string msg2, bool multi)
     {
-        if (OnGameJoinedPatch.WaitingForChat) return;
+        if (OnGameJoinedPatch.WaitingForChat || DataManager.Settings.Multiplayer.ChatMode == QuickChatModes.QuickChatOnly) return;
 
         OnGameJoinedPatch.WaitingForChat = true;
 
@@ -691,7 +695,7 @@ public static class Utils
             }
             else if (tie)
             {
-                ModeratorChatCommand($"Map vote tied. No new map selected.\n\n{voteResults}", "", false);
+                ModeratorChatCommand($"Vote tied. No new map selected.\n\n{voteResults}", "", false);
             }
             else
             {
@@ -811,7 +815,7 @@ public static class Utils
             }
             else if (tie)
             {
-                ModeratorChatCommand($"Gamemode vote tied. No new mode selected.\n\n{voteResults}", "", false);
+                ModeratorChatCommand($"Vote tied. No new mode selected.\n\n{voteResults}", "", false);
             }
             else
             {

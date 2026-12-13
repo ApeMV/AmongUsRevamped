@@ -79,6 +79,7 @@ internal static class CommandHelper
         new Cmd { Name = new[] { "/t" }, Prompt = "/t {template}", Description = Translator.Get("templateDesc"), HasVariable = true },
 
         new Cmd { Name = new[] { "/seeker" }, Prompt = "/seeker {name}", Description = Translator.Get("seekerDesc"), HasVariable = true },
+        new Cmd { Name = new[] { "/cseeker" }, Prompt = "/cseeker {color}", Description = Translator.Get("colorSeekerDesc"), HasVariable = true },
         new Cmd { Name = new[] { "/seekers" }, Prompt = "/seekers", Description = Translator.Get("seekersDesc"), HasVariable = false },
         new Cmd { Name = new[] { "/clearseeker" }, Prompt = "/clearseeker", Description = Translator.Get("clearSeekerDesc"), HasVariable = false },
 

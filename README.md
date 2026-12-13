@@ -33,10 +33,10 @@
    - **Xbox App:** Open the Xbox app → Right-click Among Us in your library → `Manage` → `Files` → `Browse...`
    - **Microsoft Store:** Check [this support article](https://answers.microsoft.com/en-us/xbox/forum/all/where-can-i-find-the-gamefiles-of-a-game/5cb9a0c3-7948-4316-abc5-f27d1767b932) on how to find and access your Among Us folder.
  - Your game folder should look similar to this after installation:
-<img src="https://github.com/astra1dev/AUnlocker/assets/90265231/14226f03-a003-4efc-b27b-6df53fb394d6" width=410 height=240>****
+<img src="https://github.com/astra1dev/AUnlocker/assets/90265231/14226f03-a003-4efc-b27b-6df53fb394d6" width=410 height=240>
 ‎ 
 
-# 🎮 Features (v2.3.0):
+# 🎮 Features (v2.4.0):
 
 ## <b>♠️ Client Side settings:</b>
 - Toggle Game Master (Spectator)
@@ -140,7 +140,8 @@
 | /s<br>/start                                | Start game countdown                              |
 | /vip<br>/moderator<br>/admin                | Add a user to respective list by name             |
 | /t {template}                               | Send a Template from Templates.txt                |
-| /seeker {name}                              | Manually adds someone as Seeker in HnS            |
+| /seeker {name}                              | Manually adds someone as Seeker in HnS by name    |
+| /cseeker {color}                            | Manually adds someone as Seeker in HnS by color   |
 | /seekers                                    | Shows manual Seeker list in HnS                   |
 | /clearseekers                               | Clears manual Seeker list in HnS                  |
 | /mapvote                                    | Starts a vote for the map. Default maps only      |

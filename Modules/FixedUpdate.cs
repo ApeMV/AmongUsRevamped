@@ -168,33 +168,83 @@ class FixedUpdateInGamePatch
 
     public static void Postfix(PlayerControl __instance)
     {
-        if (__instance == null || __instance.PlayerId == 255) return;
+        if (__instance == null || __instance.PlayerId == 255 || __instance.cosmetics.nameText.text == null || __instance != PlayerControl.LocalPlayer) return;
 
         t += Time.deltaTime;
-        if (t < 0.2f) return;
+        if (t < 0.5f) return;
         t = 0f;
         if (Utils.IsLobby)
         {
-            int access = Utils.CheckAccessLevel(__instance.Data.FriendCode);
-            string color = access switch
+            foreach (var p in PlayerControl.AllPlayerControls)
             {
-                1 => "yellow",
-                2 => "purple",
-                3 => "red",
-                _ => "white"
-            };
+                int access = Utils.CheckAccessLevel(p.Data.FriendCode);
+                string color = access switch
+                {
+                    1 => "yellow",
+                    2 => "purple",
+                    3 => "red",
+                    _ => "white"
+                };
 
-            //if (!LastColors.TryGetValue(__instance.PlayerId, out var lastColor) || lastColor != color || !__instance.cosmetics.nameText.text.Contains($"<color={color}>"))
+                if (Main.DisableLobbyInfo.Value && p.cosmetics.nameText.text != $"<color={color}>{p.Data.PlayerName}</color>")
+                {
+                    if (!p.shapeshifting && !p.waitingForShapeshiftResponse)
+                    {
+                        p.cosmetics.nameText.text = $"<color={color}>{p.Data.PlayerName}</color>";
+                    }              
+                }
+                if (!Main.DisableLobbyInfo.Value && p.cosmetics.nameText.text != $"<size=70%><color=#00ffff>Lv.{p.Data.PlayerLevel}</color> | <color=yellow>{AmongUsClient.Instance.GetClientFromCharacter(p).PlatformData.Platform}</size>\n<color={color}>{p.Data.PlayerName}</color>")
+                {
+                    p.cosmetics.nameText.text = $"<size=60%><color=#00ffff>Lv.{p.Data.PlayerLevel + 1}</color> | <color=yellow>{Utils.ConvertPlatform(AmongUsClient.Instance.GetClientFromCharacter(p).PlatformData.Platform)}</size>\n<color={color}>{p.Data.PlayerName}</color>";
+                }
+                LastColors[p.PlayerId] = color;
+            }
+        }
+
+        if (!Utils.IsLobby)
+        {
+            foreach (var p in PlayerControl.AllPlayerControls)
             {
-                if (Main.DisableLobbyInfo.Value && __instance.cosmetics.nameText.text != $"<color={color}>{__instance.Data.PlayerName}</color>")
+                if (!Utils.IsDead)
                 {
-                    __instance.cosmetics.nameText.text = $"<color={color}>{__instance.Data.PlayerName}</color>";
+                    if (PlayerControl.LocalPlayer.Data.Role.IsImpostor && p.Data.Role.IsImpostor)
+                    {
+                        p.cosmetics.nameText.text = $"<color=#ff1919>{p.Data.PlayerName}</color>";
+                    }
+                    else
+                    {
+                        p.cosmetics.nameText.text = $"{p.Data.PlayerName}";
+                    }
                 }
-                if ( !Main.DisableLobbyInfo.Value && __instance.cosmetics.nameText.text != $"<size=70%><color=#00ffff>Lv.{__instance.Data.PlayerLevel}</color> | <color=yellow>{AmongUsClient.Instance.GetClientFromCharacter(__instance).PlatformData.Platform}</size>\n<color={color}>{__instance.Data.PlayerName}</color>")
+                else
                 {
-                    __instance.cosmetics.nameText.text = $"<size=60%><color=#00ffff>Lv.{__instance.Data.PlayerLevel + 1}</color> | <color=yellow>{Utils.ConvertPlatform(AmongUsClient.Instance.GetClientFromCharacter(__instance).PlatformData.Platform)}</size>\n<color={color}>{__instance.Data.PlayerName}</color>";
+                    if (Main.DisableInfoWhenDead.Value || PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.GuardianAngel || PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.SpiritGuide)
+                    {
+                        p.cosmetics.nameText.text = $"{p.Data.PlayerName}";
+                    }
+                    else
+                    {
+                        if (p.Data.Role.IsImpostor)
+                        {
+                            if (!MurderPlayerPatch.killCount.ContainsKey(p.Data.PlayerId))
+                            {
+                                MurderPlayerPatch.killCount[p.Data.PlayerId] = 0;
+                            }
+
+                            p.cosmetics.nameText.text = $"{p.Data.PlayerName}<color=red><size=90%>({MurderPlayerPatch.killCount[p.Data.PlayerId]}†)</color> - {Utils.StoredRoleText[p.PlayerId]}";
+                        }
+                        else
+                        {
+                            if (!PlayerControlCompleteTaskPatch.playerTasksCompleted.ContainsKey(p.PlayerId))
+                            {
+                                PlayerControlCompleteTaskPatch.playerTasksCompleted[p.PlayerId] = 0;                
+                            }
+                            PlayerControlCompleteTaskPatch.tasksPerPlayer[p.PlayerId] = p.Data.Tasks.Count;
+
+                            p.cosmetics.nameText.text = $"{p.Data.PlayerName}<color=green><size=90%>({PlayerControlCompleteTaskPatch.playerTasksCompleted[p.PlayerId]}/{PlayerControlCompleteTaskPatch.tasksPerPlayer[p.PlayerId]})</color> - {Utils.StoredRoleText[p.PlayerId]}";
+                        }                    
+                    }
                 }
-                LastColors[__instance.PlayerId] = color;
             }
         }
 

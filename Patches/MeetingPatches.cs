@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using AmongUs.GameOptions;
+using UnityEngine;
 
 namespace AmongUsRevamped;
 
@@ -63,8 +64,6 @@ class MeetingHudStartPatch
 {
     public static void Postfix(MeetingHud __instance)
     {
-        if (!AmongUsClient.Instance.AmHost) return;
-
         foreach (var playerState in __instance.playerStates)
         {
             PlayerControl player = null;
@@ -77,7 +76,7 @@ class MeetingHudStartPatch
                 }
             }
 
-            if (player == null || !PlayerControl.LocalPlayer.Data.IsDead || Main.DisableInfoWhenDead.Value) continue;
+            if (player == null || !PlayerControl.LocalPlayer.Data.IsDead || Main.DisableInfoWhenDead.Value || PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.GuardianAngel || PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.SpiritGuide) continue;
 
             var textTemplate = playerState.NameText;
             var taskText = GetProgressText(player);
@@ -105,11 +104,16 @@ class MeetingHudStartPatch
                 totalTasks++;
                 if (task.Complete) tasksCompleted++;
             }
-            return $"<color=green>({tasksCompleted}/{totalTasks})</color> - {Utils.GetRoleText(player)}";
+            return $"<color=green>({tasksCompleted}/{totalTasks})</color> - {Utils.StoredRoleText[player.PlayerId]}";
         }
         else
         {
-            return $"<color=red>({MurderPlayerPatch.killCount[player.Data.PlayerId]}†)</color> - {Utils.GetRoleText(player)}";
+            if (!MurderPlayerPatch.killCount.ContainsKey(player.Data.PlayerId))
+            {
+                MurderPlayerPatch.killCount[player.Data.PlayerId] = 0;
+            }
+
+            return $"<color=red>({MurderPlayerPatch.killCount[player.Data.PlayerId]}†)</color> - {Utils.StoredRoleText[player.PlayerId]}";
         }
     }
 

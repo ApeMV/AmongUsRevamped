@@ -51,8 +51,8 @@ class ExileControllerWrapUpPatch
             {
                 pc = p;
             }
-
-            if (ejectedPlayer == PlayerControl.LocalPlayer.Data && !Main.DisableInfoWhenDead.Value)
+/*
+            if (ejectedPlayer == PlayerControl.LocalPlayer.Data && !Main.DisableInfoWhenDead.Value && PlayerControl.LocalPlayer.Data.RoleType != RoleTypes.GuardianAngel && PlayerControl.LocalPlayer.Data.RoleType != RoleTypes.SpiritGuide)
             {
                 if (p.Data.Role.IsImpostor)
                 {
@@ -67,8 +67,8 @@ class ExileControllerWrapUpPatch
                     p.cosmetics.nameText.text = $"{p.Data.PlayerName}<color=green><size=90%>({PlayerControlCompleteTaskPatch.playerTasksCompleted[p.PlayerId]}/{PlayerControlCompleteTaskPatch.tasksPerPlayer[p.PlayerId]} - {Utils.StoredRoleText[p.PlayerId]})";
                 }
             }
+*/
         }
-
         Logger.Info($" {ejectedPlayer.PlayerName} was ejected", "ExileController");
     }
 

@@ -411,6 +411,54 @@ internal static class SendChatPatch
             return false;
         }
 
+        if (text.StartsWith("/cseeker "))
+        {
+            if (!Utils.IsLobby || !Utils.isHideNSeek)
+            {
+                __instance.freeChatField.textArea.Clear();
+                __instance.freeChatField.textArea.SetText(string.Empty);
+                return false;
+            }
+
+            string argSeeker = text.Substring(9).Trim();
+            bool found = false;
+
+            foreach (PlayerControl p in PlayerControl.AllPlayerControls)
+            {
+                if (p.Data == null) continue;
+
+                if (Utils.TryGetColorId(argSeeker, out byte colorId))
+                {
+                    if (p.Data.DefaultOutfit.ColorId == colorId)
+                    {
+                        found = true;
+                        PlayerControlSetRolePatch.manualSeekers.Add(p.PlayerId);
+                        break;
+                    }
+                }
+            }
+
+            if (found)
+            {
+                List<string> names = new();
+
+                foreach (PlayerControl pl in PlayerControl.AllPlayerControls)
+                {
+                    if (PlayerControlSetRolePatch.manualSeekers.Contains(pl.PlayerId)) names.Add(pl.Data.PlayerName);
+                }
+                HudManager.Instance.Chat.AddChat(PlayerControl.LocalPlayer, Translator.Get("seekers") + string.Join(", ", names));
+            }
+
+            if (!found)
+            {
+                HudManager.Instance.Chat.AddChat(PlayerControl.LocalPlayer, $"Player with color '{argSeeker}' not found.");   
+            }
+
+            __instance.freeChatField.textArea.Clear();
+            __instance.freeChatField.textArea.SetText(string.Empty);
+            return false;
+        }
+
         if (text == "/clearseeker")
         {
             PlayerControlSetRolePatch.manualSeekers.Clear();

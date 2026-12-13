@@ -1,3 +1,4 @@
+using AmongUs.GameOptions;
 using System;
 using UnityEngine;
 
@@ -17,7 +18,7 @@ public static class Zoom
 
     public static void Postfix()
     {
-        bool canZoom = (Utils.IsShip && !Utils.IsMeeting && Utils.CanMove && PlayerControl.LocalPlayer.Data.IsDead) || (Utils.IsLobby && Utils.CanMove);
+        bool canZoom = (Utils.IsShip && !Utils.IsMeeting && Utils.CanMove && PlayerControl.LocalPlayer.Data.IsDead && PlayerControl.LocalPlayer.Data.RoleType != RoleTypes.GuardianAngel && PlayerControl.LocalPlayer.Data.RoleType != RoleTypes.SpiritGuide) || (Utils.IsLobby && Utils.CanMove);
 
         if (!canZoom)
         {

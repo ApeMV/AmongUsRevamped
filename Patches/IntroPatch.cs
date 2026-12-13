@@ -21,7 +21,14 @@ internal static class CoShowIntroPatch
         {
             if (p.cosmetics.nameText.text != p.Data.PlayerName)
             {
-                p.cosmetics.nameText.text = p.Data.PlayerName;             
+                if ((PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.Impostor || PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.Shapeshifter || PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.Phantom || PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.Viper || PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.ImpostorGhost) && (p.Data.RoleType == RoleTypes.Impostor || p.Data.RoleType == RoleTypes.Shapeshifter || p.Data.RoleType == RoleTypes.Phantom || p.Data.RoleType == RoleTypes.Viper || p.Data.RoleType == RoleTypes.ImpostorGhost))
+                {
+                    p.cosmetics.nameText.text = $"<color=#ff1919>{p.Data.PlayerName}</color>";
+                }
+                else
+                {
+                    p.cosmetics.nameText.text = p.Data.PlayerName;
+                }            
             }
 
             p.protectedByGuardianId = -1;
