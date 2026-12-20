@@ -306,8 +306,6 @@
   "lastgameDesc": "Send last game info.",
   "templateDesc": "Send a specified template from AUR-DATA/templates.txt.",
   "seekerDesc": "Adds player as Seeker in HnS by name.",
-  "colorSeekerDesc": "Adds player as Seeker in HnS by color.",
-  "seekersDesc": "Shows all manually selected Seekers.",
   "clearSeekerDesc": "Clears the manual Seeker list.",
   "mapVoteDesc": "Starts a vote between selected maps.",
   "allMapVoteDesc": "Starts a vote between all 6 maps, including Eht Dleks.",
@@ -400,6 +398,22 @@
 
   "tabGroupNoKcd": "0 Kill Cooldown",
   "disablePeacePeriod": "Disable 5s Peace Period",
-  "disableLobbyInfo": "Disable Lobby Info"
 
+  "vanillaRoles": "Vanilla Roles",
+  "gameSettings": "Game Settings",
+  "disableLobbyInfo": "Disable Lobby Info",
+  "banLowLevelPlayerMsg": " {0} (level {1}) was banned for being under level {2}",
+  "kickLowLevelPlayerMsg": " {0} (level {1}) was kicked for being under level {2}",
+  "ventBlock": "{0} tried to vent as Impostor, but got blocked.",
+  "rpcHack": "{0} sent an invalid RPC: {1} (AUR anticheat)",
+  "sabotageHack": "{0} sent an invalid sabotage (AUR anticheat)",
+  "ventHack": "{0} invalidly vented (AUR anticheat)",
+  "animationHack": "{0} Sent an invalid animation (AUR anticheat)",
+  "taskHack": "{0} invalidly completed a task (AUR anticheat)",
+  "murderHack": "{0} invalidly murdered a player (AUR anticheat)",
+  "meetingHack": "{0} invalidly called a meeting (AUR anticheat)",
+  "colorSeekerDesc": "Adds player as Seeker in HnS by color.",
+  "seekersDesc": "Shows all manually selected Seekers.",
+  "directMisfire": "{0} directly misfired, forcing suicide.",
+  "denynameKick": "{0} was kicked because their name was in Deniednames.txt"
 }

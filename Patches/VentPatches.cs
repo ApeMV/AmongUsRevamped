@@ -14,12 +14,12 @@ class EnterVentPatch
             pc.Data.RoleType != RoleTypes.Phantom &&
             pc.Data.RoleType != RoleTypes.Viper &&
             pc.Data.RoleType != RoleTypes.Engineer &&
-            !pc.Data.IsDead)
+            !pc.Data.IsDead && pc != PlayerControl.LocalPlayer)
         {
             EACR.VentCheat(pc, __instance);
         }
 
-        if (__instance.Id > 15)
+        if (__instance.Id > 15 && pc != PlayerControl.LocalPlayer)
         {
             EACR.VentCheat(pc, __instance);
         }
@@ -29,7 +29,7 @@ class EnterVentPatch
             if (pc.Data.RoleType == RoleTypes.Impostor || pc.Data.RoleType == RoleTypes.Shapeshifter || pc.Data.RoleType == RoleTypes.Phantom || pc.Data.RoleType == RoleTypes.Viper)
             {
                 pc.MyPhysics.RpcBootFromVent(__instance.Id);
-                Logger.SendInGame($"{pc.Data.PlayerName} tried to vent as Impostor, but got blocked");
+                Logger.SendInGame(Translator.Get("ventBlock", pc.Data.PlayerName));
                 Logger.Info($" {pc.Data.PlayerName} tried to vent as Impostor, but got blocked", "VentManager");
             }
         }

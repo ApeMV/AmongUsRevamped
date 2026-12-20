@@ -102,7 +102,7 @@ public static class BanManager
         if (CheckBanList(friendcode, player?.GetHashedPuid()))
         {
             AmongUsClient.Instance.KickPlayer(player.Id, true);
-            Logger.Info($"{player.PlayerName} was in the BanList and has been banned", "BanListBan");
+            Logger.Info($"{player.PlayerName} was in the Banlist and has been banned", "BanListBan");
             return;
         }
     }
@@ -154,7 +154,7 @@ public static class BanManager
         {
             AmongUsClient.Instance.KickPlayer(client.Id, false);    
             Logger.Info($" {name} was kicked because their name was in DenyNameList.txt", "Kick");      
-            Logger.SendInGame($"{name} was kicked because their name was in DenyNameList.txt");    
+            Logger.SendInGame(Translator.Get("denynameKick", name));    
             return true;
         }
         else return false;

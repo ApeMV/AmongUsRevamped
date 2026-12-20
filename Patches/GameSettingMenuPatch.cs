@@ -66,13 +66,16 @@ namespace AmongUsRevamped
             var gamesettings = __instance.GameSettingsButton;
             gamesettings.transform.localScale = new Vector3(0.45f, 0.6f, 1f);
             gamesettings.transform.localPosition = new Vector3(-3.9f, -0.4f, 0f);
+            var label1 = gamesettings.GetComponentInChildren<TextMeshPro>();
+            label1.DestroyTranslator();
+            label1.text = Translator.Get("gameSettings");
 
             var rolesettings = __instance.RoleSettingsButton;
             rolesettings.transform.localScale = new Vector3(0.45f, 0.6f, 1f);
             rolesettings.transform.localPosition = new(-2.4f, -0.4f, 0f);
-            var label = rolesettings.GetComponentInChildren<TextMeshPro>();
-            label.DestroyTranslator();
-            label.text = "Vanilla Roles";
+            var label2 = rolesettings.GetComponentInChildren<TextMeshPro>();
+            label2.DestroyTranslator();
+            label2.text = Translator.Get("vanillaRoles");
         }
 
         [HarmonyPatch(nameof(GameSettingMenu.ChangeTab)), HarmonyPrefix]

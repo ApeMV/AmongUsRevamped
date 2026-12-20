@@ -162,15 +162,15 @@ public static class SetLevelPatch
 
             if (!Options.TempBanLowLevelPlayer.GetBool() && Utils.CheckAccessLevel(__instance.Data.FriendCode) < 1) 
             {
-                AmongUsClient.Instance.KickPlayer(__instance.Data.ClientId, false);
+                AmongUsClient.Instance.KickPlayer(__instance.Data.ClientId, false);         
                 Logger.Info($" {__instance.Data.PlayerName} (level {level + 1}) was kicked for being under level {Options.KickLowLevelPlayer.GetInt()}", "KickLowLevelPlayer");
-                Logger.SendInGame($" {__instance.Data.PlayerName} (level {level + 1}) was kicked for being under level {Options.KickLowLevelPlayer.GetInt()}");
+                Logger.SendInGame(Translator.Get("kickLowLevelPlayerMsg", __instance.Data.PlayerName, level + 1, Options.KickLowLevelPlayer.GetInt()));
             }
             else if (Utils.CheckAccessLevel(__instance.Data.FriendCode) < 1)
             {
                 AmongUsClient.Instance.KickPlayer(__instance.Data.ClientId, true);
-                Logger.Info($" {__instance.Data.PlayerName} (level {level + 1}) was banned for being under level {Options.KickLowLevelPlayer.GetInt()} ", "BanLowLevelPlayer");
-                Logger.SendInGame($" {__instance.Data.PlayerName} (level {level + 1}) was banned for being under level {Options.KickLowLevelPlayer.GetInt()}");
+                Logger.Info($" {__instance.Data.PlayerName} (level {level + 1}) was banned for being under level {Options.KickLowLevelPlayer.GetInt()}", "banLowLevelPlayer");
+                Logger.SendInGame(Translator.Get("banLowLevelPlayerMsg", __instance.Data.PlayerName, level + 1, Options.KickLowLevelPlayer.GetInt()));
             }
             HandledLevelKicks.Add(__instance);
         }

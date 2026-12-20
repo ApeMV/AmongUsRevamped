@@ -208,7 +208,7 @@ internal class EACR
     {
         if (Options.DetectBadRPC.GetBool())
         {
-            HackingPunishment(player, $"{player.Data.PlayerName} sent an invalid RPC: {input} (AUR anticheat)");
+            HackingPunishment(player, Translator.Get("rpcHack", player.Data.PlayerName, input));
         }
     }
 
@@ -216,7 +216,7 @@ internal class EACR
     {
         if (Options.DetectBadSabotage.GetBool())
         {
-            HackingPunishment(player, $"{player.Data.PlayerName} sent an invalid sabotage (AUR anticheat)");
+            HackingPunishment(player, Translator.Get("sabotageHack", player.Data.PlayerName));
         }
     }
 
@@ -224,7 +224,7 @@ internal class EACR
     {
         if (Options.DetectBadVent.GetBool())
         {
-            HackingPunishment(player, $"{player.Data.PlayerName} invalidly vented (AUR anticheat)");
+            HackingPunishment(player, Translator.Get("ventHack", player.Data.PlayerName));
         }
     }
 
@@ -232,7 +232,7 @@ internal class EACR
     {
         if (Options.DetectBadAnimation.GetBool())
         {
-            HackingPunishment(player, $"{player.Data.PlayerName} sent an invalid animation (AUR anticheat)");
+            HackingPunishment(player, Translator.Get("AnimationHack", player.Data.PlayerName));
         }
     }
 
@@ -240,7 +240,7 @@ internal class EACR
     {
         if (Options.DetectBadTask.GetBool())
         {
-            HackingPunishment(player, $"{player.Data.PlayerName} invalidly completed a task (AUR anticheat)");
+            HackingPunishment(player, Translator.Get("taskHack", player.Data.PlayerName));
         }
     }
 
@@ -248,7 +248,7 @@ internal class EACR
     {
         if (Options.DetectBadKill.GetBool())
         {
-            HackingPunishment(player, $"{player.Data.PlayerName} invalidly murdered a player (AUR anticheat)");
+            HackingPunishment(player, Translator.Get("murderHack", player.Data.PlayerName));
         }
     }
     
@@ -256,7 +256,7 @@ internal class EACR
     {
         if (Options.DetectBadMeeting.GetBool())
         {
-            HackingPunishment(player, $"{player.Data.PlayerName} invalidly called a meeting (AUR anticheat)");
+            HackingPunishment(player, Translator.Get("meetingHack", player.Data.PlayerName));
         }
     }
 

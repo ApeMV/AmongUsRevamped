@@ -188,10 +188,7 @@ class FixedUpdateInGamePatch
 
                 if (Main.DisableLobbyInfo.Value && p.cosmetics.nameText.text != $"<color={color}>{p.Data.PlayerName}</color>")
                 {
-                    if (!p.shapeshifting && !p.waitingForShapeshiftResponse)
-                    {
-                        p.cosmetics.nameText.text = $"<color={color}>{p.Data.PlayerName}</color>";
-                    }              
+                    p.cosmetics.nameText.text = $"<color={color}>{p.Data.PlayerName}</color>";          
                 }
                 if (!Main.DisableLobbyInfo.Value && p.cosmetics.nameText.text != $"<size=70%><color=#00ffff>Lv.{p.Data.PlayerLevel}</color> | <color=yellow>{AmongUsClient.Instance.GetClientFromCharacter(p).PlatformData.Platform}</size>\n<color={color}>{p.Data.PlayerName}</color>")
                 {
@@ -205,7 +202,7 @@ class FixedUpdateInGamePatch
         {
             foreach (var p in PlayerControl.AllPlayerControls)
             {
-                if (!Utils.IsDead)
+                if (!Utils.IsDead && !p.shapeshifting && !p.waitingForShapeshiftResponse && p.shapeshiftTargetPlayerId == -1)
                 {
                     if (PlayerControl.LocalPlayer.Data.Role.IsImpostor && p.Data.Role.IsImpostor)
                     {
@@ -216,7 +213,7 @@ class FixedUpdateInGamePatch
                         p.cosmetics.nameText.text = $"{p.Data.PlayerName}";
                     }
                 }
-                else
+                if (Utils.IsDead && !p.shapeshifting && !p.waitingForShapeshiftResponse && p.shapeshiftTargetPlayerId == -1)
                 {
                     if (Main.DisableInfoWhenDead.Value || PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.GuardianAngel || PlayerControl.LocalPlayer.Data.RoleType == RoleTypes.SpiritGuide)
                     {

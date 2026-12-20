@@ -70,7 +70,7 @@ internal static class MurderPlayerPatch
             {
                 if (AmongUsClient.Instance.AmHost)
                 {
-                    Logger.SendInGame($"{__instance.Data.PlayerName} directly misfired, forcing suicide");
+                    Logger.SendInGame(Translator.Get("directMisfire", __instance.Data.PlayerName));
                     Logger.Info($" {__instance.Data.PlayerName} directly misfired, forcing suicide", "MurderPlayer");
                     __instance.RpcSetRole(RoleTypes.ImpostorGhost);
                 }
@@ -93,31 +93,16 @@ internal static class MurderPlayerPatch
 
         if (!AmongUsClient.Instance.AmHost) return;
 
-        if (target.Data.RoleType == RoleTypes.Impostor ||
+        if (resultFlags.HasFlag(MurderResultFlags.Succeeded) && (target.Data.RoleType == RoleTypes.Impostor ||
         target.Data.RoleType == RoleTypes.Shapeshifter ||
         target.Data.RoleType == RoleTypes.Phantom ||
         target.Data.RoleType == RoleTypes.Viper ||
-        target.Data.IsDead)
+        target.Data.IsDead))
         {
-            if (__instance != PlayerControl.LocalPlayer) return;
+            if (__instance == PlayerControl.LocalPlayer) return;
             EACR.MurderCheat(__instance);
         }
-/*
-        if ((target == PlayerControl.LocalPlayer || PlayerControl.LocalPlayer.Data.IsDead) && !Main.DisableInfoWhenDead.Value && resultFlags.HasFlag(MurderResultFlags.Succeeded) && PlayerControl.LocalPlayer.Data.RoleType != RoleTypes.GuardianAngel && PlayerControl.LocalPlayer.Data.RoleType != RoleTypes.SpiritGuide)
-        {
-            foreach (var p in PlayerControl.AllPlayerControls)
-            {
-                if (p.Data.Role.IsImpostor)
-                {
-                    p.cosmetics.nameText.text = $"{p.Data.PlayerName}<color=red><size=90%>({killCount[p.Data.PlayerId]}†)</color> - {Utils.StoredRoleText[p.PlayerId]}";
-                }
-                else
-                {
-                    p.cosmetics.nameText.text = $"{p.Data.PlayerName}<color=green><size=90%>({PlayerControlCompleteTaskPatch.playerTasksCompleted[p.PlayerId]}/{PlayerControlCompleteTaskPatch.tasksPerPlayer[p.PlayerId]})</color> - {Utils.StoredRoleText[p.PlayerId]}";
-                }
-            }
-        }
-*/
+
         //1 = Shift and Seek
         if (Options.Gamemode.GetValue() == 1 && !Utils.isHideNSeek && resultFlags.HasFlag(MurderResultFlags.FailedProtected))
         {
